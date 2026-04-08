@@ -1,0 +1,5 @@
+{
+  "name": "TenaMedi",
+  "description": "Kenema Medicine Search and Reservation System for Ethiopia",
+  "requestFramePermissions": ["camera"]
+}

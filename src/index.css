@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap');
+
+@theme {
+  --font-sans: "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #e67e22;
+  --color-primary-dark: #d35400;
+  --color-bg: #f5f6fa;
+  --color-card: #ffffff;
+  --color-text: #2f3640;
+  --color-success: #27ae60;
+}
+
+:root {
+  --primary: #e67e22;
+  --primary-dark: #d35400;
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --text: #2f3640;
+  --success: #27ae60;
+  --shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Noto Sans Ethiopic', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding-bottom: 50px;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --text: #f5f6fa;
+}
+
+.highlight { color: white; }
+
+.spiral-loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(#0000 10%, #e67e22);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 8px), #000 0);
+  animation: spiral 1s infinite linear;
+}
+
+@keyframes spiral {
+  to { transform: rotate(1turn); }
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.bento-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 12px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dark-mode .bento-item {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pulse-live {
+  width: 8px;
+  height: 8px;
+  background: #27ae60;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  box-shadow: 0 0 0 rgba(39, 174, 96, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(39, 174, 96, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark-mode .glass-card {
+  background: rgba(30, 30, 30, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.scan-btn {
+  background: linear-gradient(135deg, #e67e22, #f39c12);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+  transition: transform 0.2s;
+}
+
+.suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  margin-top: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.suggestion-item:hover {
+  background: rgba(230, 126, 34, 0.1);
+  color: #e67e22;
+}
+
+.dark-mode .suggestions-list {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Custom buttons from the user's sketch style */
+.btn-small-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  color: var(--primary);
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-small-square:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-reserve-long {
+  width: 100%;
+  max-width: 350px;
+  background: var(--primary);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.2s;
+}
+
+.btn-reserve-long:hover {
+  background: var(--primary-dark);
+}
+
+.info-box {
+  background: var(--card);
+  width: 100%;
+  max-width: 350px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.05);
+  margin-bottom: 15px;
+}
+
+.action-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
